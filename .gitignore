@@ -1,0 +1,7 @@
+node_modules/
+out/
+dist/
+*.vsix
+*.log
+
+# 本地个人设置（可能包含 API Key，禁止提交）.vscode/settings.json

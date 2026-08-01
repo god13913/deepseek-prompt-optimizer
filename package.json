@@ -1,0 +1,87 @@
+{
+  "name": "deepseek-prompt-optimizer",
+  "displayName": "DeepSeek 提示词优化器",
+  "description": "在聊天界面添加按钮，一键调用 DeepSeek API 优化提示词，并支持复制 / 插入结果",
+  "version": "0.0.1",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "deepseekOptimizer.optimizePrompt",
+        "title": "优化提示词（后台执行，自动复制）",
+        "category": "DeepSeek"
+      },
+      {
+        "command": "deepseekOptimizer.optimizeChatInput",
+        "title": "优化聊天输入框内容（后台，直接回填）",
+        "category": "DeepSeek",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "deepseekOptimizer.copyResult",
+        "title": "复制优化结果",
+        "category": "DeepSeek"
+      },
+      {
+        "command": "deepseekOptimizer.insertResult",
+        "title": "插入优化结果到编辑器",
+        "category": "DeepSeek"
+      }
+    ],
+    "configuration": {
+      "title": "DeepSeek 提示词优化器",
+      "properties": {
+        "deepseekOptimizer.apiKey": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "DeepSeek API Key，从 [platform.deepseek.com](https://platform.deepseek.com) 获取。留空时也会读取环境变量 `DEEPSEEK_API_KEY`。"
+        },
+        "deepseekOptimizer.baseUrl": {
+          "type": "string",
+          "default": "https://api.deepseek.com",
+          "description": "DeepSeek API 基础地址，一般无需修改。"
+        },
+        "deepseekOptimizer.model": {
+          "type": "string",
+          "default": "deepseek-chat",
+          "description": "使用的 DeepSeek 模型。"
+        },
+        "deepseekOptimizer.timeoutMs": {
+          "type": "number",
+          "default": 60000,
+          "description": "请求超时时间（毫秒）。"
+        },
+        "deepseekOptimizer.optimizeSystemPrompt": {
+          "type": "string",
+          "default": "你是一位专业的提示词（Prompt）优化专家。你的任务是把用户给出的原始需求改写成一条高质量、结构清晰、可执行的提示词，用于发给 AI 编程助手（如 GitHub Copilot、DeepSeek 等）。优化时请遵循以下原则：1. 明确角色、目标、上下文、约束、输出格式。2. 补充关键细节与上下文，使 AI 更容易理解意图。3. 使用清晰的分段、编号或 Markdown 结构。4. 保持语言与原始需求一致（用户用什么语言，你就用什么语言输出）。5. 只输出优化后的提示词本身，不要输出任何解释、前言或评论。",
+          "editPresentation": "multilineText",
+          "description": "用于优化提示词的系统指令，可自定义。"
+        },
+        "deepseekOptimizer.autoOpenChat": {
+          "type": "boolean",
+          "default": true,
+          "description": "优化完成后自动打开聊天对话框（方便直接粘贴结果）。"
+        }
+      }
+    },
+    "menus": {
+      "chat/input/status": [
+        {
+          "command": "deepseekOptimizer.optimizeChatInput",
+          "group": "navigation",
+          "order": 10
+        }
+      ]
+    }
+  }
+}
